@@ -9,8 +9,8 @@ const nodemailer = require('nodemailer');
 const transporter = nodemailer.createTransport({
   service: 'gmail',
   auth: {
-    user: 'YOUR_GMAIL_ADDRESS@gmail.com', // <-- GANTI DENGAN EMAIL GMAIL ANDA
-    pass: 'YOUR_GMAIL_APP_PASSWORD'       // <-- GANTI DENGAN 16 KARAKTER APP PASSWORD
+    user: process.env.GMAIL_USER || 'your-email@gmail.com',
+    pass: process.env.GMAIL_APP_PASSWORD || 'your-app-password'
   }
 });
 
@@ -18,7 +18,7 @@ const sendPasswordResetEmail = async (to, token) => {
   const resetUrl = `http://localhost:3000/reset-password?token=${token}&email=${encodeURIComponent(to)}`;
   
   const mailOptions = {
-    from: '"Fashion Park" <YOUR_GMAIL_ADDRESS@gmail.com>', // Pastikan ini sama dengan user di atas
+    from: `"Fashion Park" <${process.env.GMAIL_USER || 'your-email@gmail.com'}>`,
     to: to,
     subject: 'Reset Password Akun Anda',
     html: `

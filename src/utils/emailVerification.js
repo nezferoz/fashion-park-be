@@ -5,8 +5,8 @@ const crypto = require('crypto');
 const transporter = nodemailer.createTransport({
   service: 'gmail',
   auth: {
-    user: 'YOUR_GMAIL_ADDRESS@gmail.com', // Ganti dengan email Gmail Anda
-    pass: 'YOUR_GMAIL_APP_PASSWORD'       // Ganti dengan App Password
+    user: process.env.GMAIL_USER || 'your-email@gmail.com',
+    pass: process.env.GMAIL_APP_PASSWORD || 'your-app-password'
   }
 });
 
@@ -21,7 +21,7 @@ const sendVerificationEmail = async (email, token) => {
   const verificationUrl = `http://localhost:3000/verify-email?token=${token}&email=${encodeURIComponent(email)}`;
   
   const mailOptions = {
-    from: '"Fashion Park" <YOUR_GMAIL_ADDRESS@gmail.com>',
+    from: `"Fashion Park" <${process.env.GMAIL_USER || 'your-email@gmail.com'}>`,
     to: email,
     subject: 'Verifikasi Email Anda',
     html: `
